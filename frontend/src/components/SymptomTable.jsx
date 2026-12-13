@@ -2,6 +2,12 @@ import { useEffect, useState } from "react";
 import { listSymptoms } from "../api";
 import { formatTimestamp } from "../dates";
 
+function severityLevel(severity) {
+  if (severity >= 8) return "high";
+  if (severity >= 4) return "medium";
+  return "low";
+}
+
 function SymptomTable({ patientId, refreshKey }) {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -73,7 +79,11 @@ function SymptomTable({ patientId, refreshKey }) {
                 <td>{index + 1}</td>
                 <td>{formatTimestamp(log.timestamp)}</td>
                 <td>{log.description}</td>
-                <td>{log.severity} / 10</td>
+                                <td>
+                  <span className={`badge badge-${severityLevel(log.severity)}`}>
+                    {log.severity} / 10
+                  </span>
+                </td>
               </tr>
             ))}
           </tbody>
