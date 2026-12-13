@@ -1,8 +1,11 @@
 import { useState } from "react";
 import SymptomForm from "./components/SymptomForm";
+import SymptomTable from "./components/SymptomTable";
 
 function App() {
   const [patientId, setPatientId] = useState(1);
+  // Bumped each time a symptom is saved, which tells the table to reload.
+  const [refreshKey, setRefreshKey] = useState(0);
 
   return (
     <main className="app">
@@ -20,7 +23,11 @@ function App() {
         />
       </div>
 
-      <SymptomForm patientId={patientId} />
+      <SymptomForm
+        patientId={patientId}
+        onCreated={() => setRefreshKey((key) => key + 1)}
+      />
+      <SymptomTable patientId={patientId} refreshKey={refreshKey} />
     </main>
   );
 }

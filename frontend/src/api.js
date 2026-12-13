@@ -18,3 +18,13 @@ export async function createSymptom({ patientId, description, severity }) {
 
   return response.json();
 }
+
+export async function listSymptoms(patientId) {
+  const response = await fetch(`${API_BASE_URL}/symptoms/${patientId}`);
+
+  if (!response.ok) {
+    throw new Error(`Could not load symptoms (status ${response.status}).`);
+  }
+
+  return response.json();
+}
