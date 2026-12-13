@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Path, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import models, schemas
@@ -20,3 +21,15 @@ def create_symptom(
     db.commit()
     db.refresh(log)  # reload so we get the generated id and timestamp
     return {"message": "Symptom logged successfully", "entry": log}
+
+
+@router.get("/{patient_id}", response_model=list[schemas.SymptomLogRead])
+def list_symptoms(
+    patient_id: int = Path(gt=0), db: Session = Depends(get_db)
+):
+    stmt = (
+        select(models.SymptomLog)
+        .where(models.SymptomLog.patient_id == patient_id)
+        .order_by(models.SymptomLog.timestamp.asc(), models.SymptomLog.id.asc())
+    )
+    return db.scalars(stmt).all()
