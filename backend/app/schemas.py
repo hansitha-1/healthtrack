@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -30,3 +30,11 @@ class SymptomLogRead(BaseModel):
 class SymptomCreateResponse(BaseModel):
     message: str
     entry: SymptomLogRead
+
+
+class DailySeverity(BaseModel):
+    """Average severity for one calendar day."""
+
+    day: date
+    average_severity: float
+    entry_count: int
