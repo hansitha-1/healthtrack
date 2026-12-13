@@ -6,6 +6,7 @@ function SymptomTable({ patientId, refreshKey }) {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   const validPatient = Number.isInteger(patientId) && patientId >= 1;
 
@@ -32,13 +33,24 @@ function SymptomTable({ patientId, refreshKey }) {
     return () => {
       ignore = true;
     };
-  }, [patientId, refreshKey, validPatient]);
+    }, [patientId, refreshKey, retryCount, validPatient]);
 
   let content;
   if (!validPatient) {
     content = <p className="muted">Enter a valid patient ID to see logs.</p>;
-  } else if (error) {
-    content = <p className="message error" role="alert">{error}</p>;
+    } else if (error) {
+    content = (
+      <div>
+        <p className="message error" role="alert">{error}</p>
+        <button
+          type="button"
+          className="retry"
+          onClick={() => setRetryCount((count) => count + 1)}
+        >
+          Try again
+        </button>
+      </div>
+    );
   } else if (loading && logs.length === 0) {
     content = <p className="muted">Loading...</p>;
   } else if (logs.length === 0) {

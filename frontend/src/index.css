@@ -113,3 +113,10 @@ th {
   color: #6b7280;
   margin: 0;
 }
+
+.card button.retry {
+  background: #ffffff;
+  color: #0f766e;
+  border: 1px solid #0f766e;
+  margin-top: 0.75rem;
+}
