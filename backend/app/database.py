@@ -13,3 +13,12 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 class Base(DeclarativeBase):
     """Parent class for all database table classes."""
+
+
+def get_db():
+    """Give each request its own database session, and always close it afterwards."""
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
