@@ -12,3 +12,13 @@ export function formatTimestamp(value) {
     timeStyle: "short",
   }).format(parseApiTimestamp(value));
 }
+
+
+// "2026-12-13" -> "Dec 13". Read as UTC so the day never shifts by timezone.
+export function formatDay(value) {
+  return new Intl.DateTimeFormat(undefined, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+}

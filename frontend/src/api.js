@@ -64,3 +64,8 @@ export function createSymptom({ patientId, description, severity }) {
 export function listSymptoms(patientId) {
   return request(`/symptoms/${patientId}`);
 }
+
+
+export function getSeverityTrend(patientId, days = 30) {
+  return request(`/symptoms/${patientId}/trend?days=${days}`);
+}
